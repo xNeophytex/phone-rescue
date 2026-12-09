@@ -1,0 +1,107 @@
+/* Android Rescue - Stil. Farben als Variablen: Dunkel ist Standard, Hell ueber data-theme="light". */
+/* Schriften liegen lokal in ../fonts (keine Verbindung ins Internet). Lizenz: SIL Open Font License, siehe LICENSE-*.txt dort. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('../fonts/inter-latin-wght-normal.woff2') format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url('../fonts/space-grotesk-latin-wght-normal.woff2') format('woff2')}
+:root{--hf:'Space Grotesk','Segoe UI Variable Display','Segoe UI',system-ui,sans-serif;--bf:Inter,'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;
+--bg:#0B0E13;--tx:#E8ECF2;--mu:#8B95A5;--ln:#212833;--cd:#12161D;--sl:#151B24;--bd:#2B3340;--tr:#1C2330;--ih:#1A212B;--ac:#4ADE9E;--at:#4ADE9E;--ob:#0F2A20;--oc:#1E4D3A;--pf:#0F1319;--wn:#F5B544;color-scheme:dark}
+:root[data-theme=light]{--bg:#F4F6F9;--tx:#111827;--mu:#5B6575;--ln:#DDE2EA;--cd:#FFFFFF;--sl:#E9EEF5;--bd:#C4CDD9;--tr:#E3E8EF;--ih:#EDF1F6;--ac:#3FCF8E;--at:#0B7A53;--ob:#E3F6EE;--oc:#9FD9BF;--pf:#E9EDF3;--wn:#B45309;color-scheme:light}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px var(--bf)}
+#app{display:flex;flex-direction:column;height:100%}
+button{font-family:inherit;cursor:pointer}
+b{font-weight:600}
+i{font-style:normal;font-size:13px;color:var(--mu)}
+h1{font:600 30px var(--hf);letter-spacing:-.02em;margin:0 0 6px}
+h2{font:600 20px var(--hf);margin:0}
+
+/* Kopfzeile und Seitenleiste */
+.tb{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid var(--ln);font-size:12px;color:var(--mu)}
+.br{display:flex;align-items:center;gap:8px;color:var(--tx);font:600 14px var(--hf)}
+.rt{display:flex;gap:20px;align-items:center}
+.tbtn{display:flex;align-items:center;gap:6px;background:none;border:0;padding:0;color:var(--mu);font-size:12px}
+.tbtn:hover{color:var(--tx)}
+.row{flex:1;display:flex;min-height:0}
+.sb{width:200px;flex:none;padding:24px 14px;border-right:1px solid var(--ln);display:flex;flex-direction:column;justify-content:space-between}
+.st{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;margin-bottom:4px;border:0;border-radius:10px;background:none;color:var(--mu);font-size:14px;text-align:left}
+.st:hover{background:var(--sl)}
+.st.on{background:var(--sl);color:var(--tx)}
+.n{width:24px;height:24px;flex:none;border-radius:50%;border:1px solid var(--bd);display:grid;place-items:center;font-size:12px}
+.st.on .n{background:var(--ac);border-color:var(--ac);color:#04210F;font-weight:600}
+.st.dn .n{border-color:var(--at);color:var(--at)}
+.note{font-size:12px;line-height:1.5;color:var(--mu);margin:0;padding:0 8px}
+
+/* Hauptbereich */
+.mn{flex:1;min-width:0;overflow:auto;padding:30px 32px 28px;display:flex;flex-direction:column;gap:18px}
+.mn>*{flex:none}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.sub{color:var(--mu);font-size:15px;line-height:1.5;margin:0;max-width:520px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:18px 20px}
+.list{padding:6px 20px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--mu);font-size:13px}
+.acts{display:flex;gap:10px}
+.grow{flex:1}
+.mt{margin-top:12px}
+.between{display:flex;justify-content:space-between;margin-top:12px}
+.mono{font:12px ui-monospace,Consolas,monospace;color:var(--mu)}
+.tx2{color:var(--tx)}
+
+/* Knoepfe, Chips, Umschalter */
+.btn{background:var(--ac);color:#04210F;border:0;border-radius:10px;height:44px;padding:0 22px;font:600 15px var(--bf)}
+.btn:hover{filter:brightness(1.1)}
+.b2{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.sm{height:36px;padding:0 16px;font-size:14px}
+.chip{display:inline-flex;align-items:center;font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--bd);color:var(--mu)}
+.ok{color:var(--at);border-color:var(--oc);background:var(--ob)}
+.sg{display:flex;gap:4px;padding:4px;background:var(--cd);border:1px solid var(--ln);border-radius:12px;flex:none}
+.seg{border:0;background:transparent;color:var(--mu);height:36px;padding:0 16px;border-radius:9px;font:500 14px var(--bf);display:flex;align-items:center;gap:8px}
+.seg.on{background:var(--tr);color:var(--tx)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ac);margin:0}
+input[type=password]{width:190px;height:36px;padding:0 11px;border:1px solid var(--bd);border-radius:10px;background:var(--pf);color:var(--tx);font:13px var(--bf);margin:0}
+input[type=password]:focus{outline:none;border-color:var(--at)}
+
+/* Verbinden */
+.dev{display:flex;gap:28px;align-items:center}
+.di{flex:1;display:flex;flex-direction:column;gap:10px}
+.tt{display:flex;align-items:center;gap:12px}
+.chips{display:flex;gap:8px}
+.lv{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--ln);border-radius:11px}
+.lv.on{border-color:var(--oc);background:var(--ob)}
+.lv>div{flex:1;display:flex;flex-direction:column;gap:2px}
+.rd{width:14px;height:14px;border-radius:50%;border:2px solid var(--bd);flex:none}
+.lv.on>.rd{border-color:var(--ac);background:var(--ac);box-shadow:inset 0 0 0 3px var(--ob)}
+.ac{border-color:var(--at);color:var(--at)}
+.hint{display:flex;align-items:center;gap:16px;color:var(--wn)}
+.hint>div{flex:1;display:flex;flex-direction:column;gap:3px;color:var(--tx)}
+
+/* Auswaehlen */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cat{display:flex;align-items:center;gap:10px;padding:16px 14px;background:var(--cd);border:1px solid var(--ln);border-radius:14px;cursor:pointer}
+.cat.sel{border-color:var(--oc)}
+.cat>.tx{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.nw{white-space:nowrap}
+.ico{width:36px;height:36px;flex:none;border-radius:11px;background:var(--ih);color:var(--at);display:grid;place-items:center}
+
+/* Retten */
+.prcard{display:flex;gap:36px;align-items:center}
+.bar{height:6px;border-radius:99px;background:var(--tr);overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--ac);border-radius:99px}
+.bar.thick{height:10px}
+.big{font:600 64px var(--hf);letter-spacing:-.03em;line-height:1}
+.big.s2{font-size:34px}
+.pr{display:flex;align-items:center;gap:16px;padding:8px 0;border-bottom:1px solid var(--ih)}
+.pr:last-child{border:0}
+.pr>span:first-child{width:190px;flex:none}
+.pr .bar{flex:1}
+.pr .chip{min-width:64px;justify-content:center}
+
+/* Fertig und Einstellungen */
+.herocard{display:flex;align-items:center;gap:18px}
+.herocard>.grow{display:flex;flex-direction:column;gap:3px}
+.ck{width:56px;height:56px;flex:none;border-radius:50%;background:var(--ob);border:1px solid var(--oc);color:var(--at);display:grid;place-items:center}
+.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sr{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--ih)}
+.sr:last-child{border:0}
+.sr>div{display:flex;flex-direction:column;gap:2px}
