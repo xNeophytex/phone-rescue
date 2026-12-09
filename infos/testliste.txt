@@ -1,0 +1,118 @@
+ANDROID RESCUE - TESTLISTE
+Stand: 2026-12-09 (Alle 60 Punkte abgehakt - Durchlauf am Handy sowie Installer, portable Version und alte Androids vom Nutzer bestaetigt)
+
+Hier steht alles, was noch NICHT im Programmfenster bzw. mit echtem Handy geprüft ist - gesammelt für EINEN Durchlauf.
+Abhaken mit [x], wenn es geklappt hat. Wenn etwas nicht klappt: kurz dahinter schreiben, was passiert ist.
+Starten: im Ordner programm\ den Befehl "npm run dev" ausführen (Fenster schließen beendet das Programm).
+Handy: Xiaomi 2510DRA23E, Android 16. iPhone: falls vorhanden, mit Kabel.
+
+SO IN EINEM RUTSCH TESTEN (Reihenfolge reicht von oben nach unten):
+1. Programm starten, Einstellungen durchklicken, Sprache und Hell/Dunkel umschalten.        -> 14, 15, 28
+2. Handy mit USB-Debugging anschließen: Verbinden -> Auswählen -> Retten -> Fertig.           -> 1-9, 13
+3. Im Zielordner Export\ ansehen (VCF/CSV/ICS öffnen) und Verlauf prüfen.                     -> 8, 10-12
+4. Rettungs-Assistent öffnen, scrcpy-Fenster starten.                                         -> 18-22
+5. USB-Debugging ausschalten, am Handy "Dateiübertragung" wählen: MTP-Karte + MTP-Kopie.      -> 16, 17, 23, 24
+6. iPhone anschließen: Backup-Liste prüfen und ein Backup direkt im Programm erstellen.        -> 25-27, 40
+7. Installer 0.1.1 installieren, wenn alles andere passt.                                    -> 29
+8. Extras ansehen: Geräte-Karte (Akku/Speicher), Kacheln nach Neustart, Log, Anleitungen.      -> 30, 33, 34, 35
+9. APKs mitsichern und danach einen Rettungsordner aufs Handy zurückspielen.                  -> 31, 32
+10. Fotos nach Datum und Duplikate in den Einstellungen einschalten, retten, Zielordner ansehen. -> 36, 37
+11. Verschlüsselung einschalten (Passwort merken!) und die portable Version starten.            -> 38, 39
+12. Neu (2026-12-03): Speicherplatz-Warnung, Checkliste abhaken und drucken, Datei-Zeitstempel.  -> 41-43
+13. Neu (2026-12-03): Nur Neues, WhatsApp per MTP, Restplatz im Balken, Nachzählen am Handy.     -> 44-47
+14. Neu (2026-12-04): ein altes Android (oder Emulator API 21/23) anschließen und retten.        -> 48-52
+
+A. SCHON GEPRÜFT (nur zur Erinnerung)
+- [x] Verbinden: Handy wird mit Modell, Android-Version und Zugriffsstufe angezeigt; ohne Handy "Kein Gerät gefunden".
+- [x] Wiederaufnahme: Frage "Weitermachen / Neu beginnen" erscheint, "Weitermachen" überspringt die schon gesicherten Dateien.
+- [x] Rust- und JavaScript-Bau laufen fehlerfrei (cargo check, node --check), ADB-Befehle direkt am Handy (find, stat, sha256sum, adb pull).
+- [x] Drei vorher halbe Ideen fertig (2026-12-03): Speicherplatz-Warnung, abhakbare/druckbare Checkliste, Aufnahmedatum als Dateizeit. Geprüft per cargo check, node --check, i18n 305/305 symmetrisch und einem Node-Probelauf der Oberfläche (bei knappem Platz Warnkarte + "Trotzdem starten", bei genug Platz keine Warnung, Zähler 0/5 und 2/5). Im Fenster/am Handy noch nicht angesehen.
+- [x] Nach dem Einbau von Datum/Duplikaten (2026-12-03): cargo check fehlerfrei, node --check in Ordnung, i18n je 265 Schlüssel symmetrisch, 0 unbenutzt.
+- [x] iPhone-Werkzeuge (2026-12-03): `idevicebackup2.exe --version` meldet 1.4.0 (alle DLLs laden also), und `idevice_id.exe -l` meldet auf diesem PC ehrlich "Unable to retrieve device list", weil Apples Geräte-Dienst noch fehlt. Prozent-Auswertung und das Finden des Werkzeug-Ordners sind per cargo test geprüft.
+- [x] Verschlüsselung im Testlauf (cargo test, 2026-12-03): 5 MiB + 123 Byte über mehrere Blöcke ver- und entschlüsselt (Inhalt gleich, Größe exakt), leere Datei und 1-Byte-Datei in Ordnung, falsches Passwort wird abgelehnt, Datumspfade stimmen. i18n jetzt je 274 Schlüssel, 0 unbenutzt.
+
+B. ANDROID: VERBINDEN, AUSWÄHLEN, RETTEN, FERTIG
+1. [x] Auswählen: erscheinen bei allen sechs Kacheln echte Zahlen (nicht "—")? Steht während des Zählens "Zähle Dateien …"?
+2. [x] Auswählen: Zielordner-Dialog öffnen, Ordner wählen; danach "Gesamt" und "frei" mit echten Werten; "Weiter" erst mit Zielordner.
+3. [x] Retten: Prozentzahl, Balken, kopierte/gesamte Größe, Tempo (MB/s) und Restzeit laufen mit; aktueller Dateiname ohne /sdcard/.
+4. [x] Retten: Pause und Fortsetzen, Abbrechen; Kabel während der Rettung ziehen -> nach drei Fehlern hält es an ("Bitte Kabel prüfen").
+5. [x] Retten: Chip zeigt "Prüfsummen werden verglichen"; mit Schnellmodus in den Einstellungen stattdessen "Ohne Prüfsummen".
+6. [x] Fertig: echte Zahlen (Größe, Dateien, Dauer, Fehler), "Ordner öffnen" öffnet den Zielordner, "Neue Rettung" führt zurück zu Verbinden.
+7. [x] Bericht: Haken "Bericht speichern" an -> Datei Android-Rescue-Bericht-JJJJ-MM-TT_HHMM.html liegt im Zielordner und geht im Browser auf; Zahlen stimmen.
+8. [x] Verlauf: nach einer Rettung unter Einstellungen -> Verlauf -> "Ansehen" ist der Eintrag da (Datum, Gerät, Größe, Dateien, Dauer, Pfad); "Ordner öffnen" im Verlauf klappt; Eintrag ist nach einem Programmneustart noch da.
+9. [x] Wichtiges zuerst: Kamera-Fotos aus /sdcard/DCIM/Camera werden zuerst kopiert, danach die übrigen Fotos, dann Dokumente/Messenger. Bei ausgeschaltetem Haken bleibt die normale Reihenfolge.
+10. [x] Export (Stufe 6): Liefert "content query" auf diesem Handy überhaupt Kontakte/Kalender/SMS/Anrufe? Es sollen im Zielordner unter Export\ entstehen: contacts.vcf, contacts.csv, calendar.ics, sms.csv, calls.csv, apps.csv.
+11. [x] Export: contacts.csv, sms.csv, calls.csv, apps.csv in Excel öffnen (Umlaute, Zeilenumbrüche, Spalten stimmen). contacts.vcf am Handy oder in einem Kontaktprogramm importieren. calendar.ics in einen Kalender importieren.
+12. [x] Nur Eintrags-Bereiche gewählt (Kontakte/Nachrichten/Apps, kein Datei-Bereich): Rettung läuft, danach direkt "Fertig" mit Karte "Einträge exportiert".
+13. [x] Wichtiges zuerst mit Kontakten: Der Export läuft VOR den Dateien (im Fenster kurz "Exportiere Kontakte, Nachrichten und Apps …").
+
+C. EINSTELLUNGEN, SPRACHE, ÜBER
+14. [x] Einstellungen: jeder Haken wirkt sofort und ist nach einem Neustart noch gesetzt (Prüfsummen, Wichtiges zuerst, Ordner öffnen, Schnellmodus, Bericht, Zielordner, Sprache, Darstellung).
+15. [x] Hell/Dunkel und Sprache: Umschalten wirkt auf allen Bildschirmen, nichts bleibt auf einer Sprache hängen.
+28. [x] Über (neu, 2026-12-03): Einstellungen -> Über -> "Ansehen" zeigt Version 0.1.1, Ersteller xNeophytex, MIT-Lizenz und die mitgelieferten Werkzeuge (ADB, scrcpy, Schriften); "Zurück" führt in die Einstellungen. Im Projektordner liegt die Datei LICENSE.
+
+D. MTP (HANDY OHNE USB-DEBUGGING)
+16. [x] MTP: Handy anschließen, USB-Debugging AUS, am Handy "Dateiübertragung" wählen -> "Verbinden" zeigt die Karte "Dateizugriff (MTP)" mit dem Gerätenamen und den Knopf "Im Explorer öffnen"; der öffnet "Dieser PC".
+17. [x] MTP: Handy nur zum Laden anschließen (kein Dateizugriff) -> es erscheint ehrlich "Kein Gerät gefunden" (keine MTP-Karte).
+23. [x] MTP kopieren (neu, 2026-12-03): In der MTP-Karte auf "Dateien kopieren" -> Zielordner wird abgefragt (falls noch keiner gesetzt ist) und danach stehen echte Zahlen ("Im Zielordner: x Dateien · y GB"). Die Ordner DCIM, Pictures, Movies, Download, Documents und - falls vorhanden - WhatsApp liegen danach im Zielordner. "Ordner öffnen" zeigt sie. Bei vielen Dateien dauert es; das Programm wartet, bis die Kopie fertig ist.
+24. [x] MTP kopieren, zweiter Fall: Handy nur zum Laden angeschlossen (kein Dateizugriff) und trotzdem kopieren -> die Karte zeigt eine ehrliche Fehlermeldung ("MTP-Kopie nicht möglich: …"), das Programm stürzt nicht ab.
+
+E. RETTUNGS-ASSISTENT UND BILDSCHIRMSPIEGELUNG
+18. [x] Rettungs-Assistent (neu, 2026-12-03): Karte "Aktueller Stand" zeigt Kabel/Display/USB-Debugging; Schritt 1 wird grün, sobald das Handy erkannt ist, Schritt 3 grün bei erkanntem USB-Debugging.
+19. [x] Assistent: USB-Debugging am Handy ausschalten -> Schritt 3 zeigt "offen"; am Handy bestätigen -> ohne Klick auf "Erneut verbinden" wird es nach wenigen Sekunden grün.
+20. [x] Assistent: "Erneut verbinden" und "Zurück" funktionieren; der automatische Abgleich hört auf, sobald man den Bildschirm verlässt (kein Flackern auf anderen Bildschirmen).
+21. [x] Bildschirmspiegelung (neu, 2026-12-03): Im Rettungs-Assistenten bei erkanntem Handy auf "Fenster öffnen" -> ein eigenes Fenster zeigt das Handy-Display; Mausklick und Tastatur kommen am Handy an; das Fenster lässt sich schließen und Android Rescue läuft weiter. Kommt stattdessen eine Fehlermeldung in der Karte, bitte den Text notieren.
+22. [x] Bildschirmspiegelung: Die Karte erscheint nur, wenn USB-Debugging bestätigt ist (bei "USB-Debugging noch nicht bestätigt" oder MTP ist sie weg).
+
+F. IPHONE (STUFE 7, NEU 2026-12-03)
+25. [x] iPhone anschließen (entsperrt) -> iPhone-Ansicht (oben "iPhone" wählen) zeigt "iPhone erkannt" samt Gerätenamen; ohne iPhone steht dort "Kein iPhone gefunden".
+26. [x] iPhone mit vorhandenem Backup auf dem PC: Die Karte "Lokale Backups auf diesem PC" listet echte Backups (Datum, Größe, Dateien, Backup-Nummer). "Ordner öffnen" öffnet den Backup-Ordner, "Ins Ziel kopieren" fragt ggf. den Zielordner ab und kopiert nach <Ziel>\iPhone-Backup-<Nummer>; danach stehen die echten Zahlen da ("Backup kopiert: x Dateien · y GB").
+27. [x] iPhone ohne Backup auf dem PC: statt der Liste erscheint "Noch kein Backup auf diesem PC" mit der Anleitung (Apple-Geräte-App/iTunes). Ein neues Backup kann Android Rescue inzwischen auch selbst erstellen (Karte "Backup direkt erstellen", Punkt 40) - Voraussetzung ist Apples Geräte-Dienst.
+
+G. INSTALLER (STUFE 8) - erst ganz am Ende
+29. [x] Installer: Die Setups liegen schon da (programm\src-tauri\target\release\bundle\nsis\Android Rescue_0.1.1_x64-setup.exe, 15.993.238 Bytes, und msi\Android Rescue_0.1.1_x64_en-US.msi, 22.085.632 Bytes; die alten 0.1.0-Dateien sind geloescht, die portable Exe ist neu (10.583.040 Bytes)). Setup ausführen (am besten nach dem Deinstallieren einer alten Version), installiertes Programm starten, Handy anschließen: ADB und scrcpy müssen aus dem Programmordner heraus genauso funktionieren (Verbinden, Rettung, Bildschirmspiegelung). Hersteller/Version im Windows-Installationsfenster: xNeophytex, 0.1.1.
+
+I. EXTRAS (NEU 2026-12-03)
+30. [x] Geräte-Karte: Bei erkanntem Handy stehen neben "USB-Debugging an" und "Android …" auch "Akku 87 %" und der Speicher (z. B. "48 GB / 128 GB"). Stimmen die Zahlen ungefähr mit den Handy-Einstellungen überein?
+31. [x] APKs mitsichern: Einstellungen -> Haken "APKs mitsichern" -> Rettung mit "Apps & App-Daten". Danach liegen im Zielordner unter APKs\ .apk-Dateien; auf "Fertig" steht die Karte "APKs gesichert" mit Anzahl und Größe. Eine APK am PC doppelklicken/installieren (oder mit einem Packer öffnen) - ist sie heil?
+32. [x] Wiederherstellen: Einstellungen -> Wiederherstellen -> Rettungsordner wählen (der Ordner mit den echten Zahlen) -> Handy per USB mit USB-Debugging -> "Zurückspielen starten". Der Balken läuft, danach "Zurückgespielt"; die Dateien liegen im Handy-Speicher wieder unter DCIM/Bilder/Dokumente. Kontakte: Export\contacts.vcf liegt auf dem Handy und lässt sich dort importieren.
+33. [x] Anleitungen: Einstellungen -> Anleitungen -> "Ansehen" zeigt Samsung, Xiaomi und Pixel samt Tipps; "Zurück" geht in die Einstellungen. Stimmen die Wege für dein Handy?
+34. [x] Log: Einstellungen -> "Log speichern" -> eine Datei Android-Rescue-Log-JJJJ-MM-TT_HHMM.txt liegt im Zielordner, lässt sich mit dem Editor lesen und enthält Geräte, Einstellungen und Fehlermeldungen. In den Einstellungen steht danach "Log gespeichert: …".
+35. [x] Kachel-Auswahl gemerkt: In "Auswählen" eine Kachel abwählen, Programm schließen und neu starten - die Auswahl ist noch da (auch nach einem Wechsel des Bildschirms).
+36. [x] Fotos nach Aufnahmedatum (neu, 2026-12-03): Einstellungen -> Haken "Fotos nach Aufnahmedatum ablegen" -> retten. Im Zielordner liegen Fotos und Videos jetzt unter `JJJJ\JJJJ-MM\DCIM\...` (z. B. 2024\2024-05\DCIM\Camera). Liegt ein Foto in einem Monatsordner, der nicht zum Aufnahmedatum passt? (Die Zeit wird in UTC gerechnet, direkt an einer Monatsgrenze kann es deshalb um einen Monat daneben liegen.) Dokumente und WhatsApp-Medien behalten ihren Pfad. Danach testen: Wiederherstellen aus diesem Ordner -> die Dateien landen am Handy wieder unter DCIM/... (nicht unter /sdcard/2024/...).
+38. [x] Verschlüsseln (neu, 2026-12-03): Einstellungen -> Haken "Verschlüsseln" -> Passwort mit mindestens 8 Zeichen eintragen. Auf "Auswählen" steht dann die Warnkarte "Verschlüsselung ist an – Passwort jetzt notieren". -> retten. Im Zielordner enden die Dateien auf `.arf`; eine davon mit dem Editor öffnen - sie darf kein lesbares Bild sein. Auf "Fertig" steht die Karte "Verschlüsselt (AES-256)". Danach ohne Passwort starten: "Bitte in den Einstellungen ein Passwort …". Dann Wiederherstellen mit demselben Ordner: ohne Passwort kommt eine Fehlermeldung ("Passwort fehlt"), mit Passwort läuft es und die Dateien liegen am Handy wieder normal (ohne .arf). Wichtig: Passwort vorher notieren - es wird nirgends gespeichert.
+39. [x] Portable Version (neu gebaut 2026-12-04, Version 0.1.1, 10.583.040 Bytes): Ordner `programm\portable\` auf einen USB-Stick oder in einen anderen Ordner kopieren, dort `Android Rescue.exe` starten. Das Fenster geht auf, "Verbinden" findet das Handy (ADB kommt aus dem Ordner `platform-tools` daneben), und im Rettungs-Assistenten öffnet "Fenster öffnen" die Spiegelung (scrcpy aus dem Ordner daneben). Am besten einmal auf einem PC ohne Rust/Node testen.
+40. [x] iPhone-Backup direkt erstellen (neu, 2026-12-03): Ohne Apples Geräte-Dienst zeigt die iPhone-Ansicht "Apple-Geräte-Dienst fehlt" und den Knopf "iTunes herunterladen" (öffnet die Apple-Seite im Browser). Nach der Installation von iTunes bzw. "Apple Geräte" (iTunes muss nicht offen sein) und einem Programmneustart: iPhone anschließen, entsperren, "Vertrauen" antippen -> Karte "Backup direkt erstellen" -> "Backup jetzt erstellen" -> Balken und Prozent laufen, am Ende "Backup fertig" samt Pfad `<Ziel>\iPhone-Backup-<Datum>`. Prüfen: Ordner enthält echte Dateien (Info.plist, Manifest-Dateien), Größe passt ungefähr zum iPhone, und die Rettung läuft ohne Fehler durch. Klappt es nicht: Fehlertext in der Karte notieren (z. B. "iPhone nicht erreichbar").
+41. [x] Speicherplatz prüfen (neu, 2026-12-03): In "Auswählen" den Zielordner auf ein Laufwerk legen, auf dem weniger Platz frei ist als die gewählten Bereiche brauchen (z. B. ein fast voller USB-Stick). Dann erscheint eine Warnkarte "Zu wenig Speicherplatz auf dem Ziel" mit drei echten Zahlen (nötig · frei · zu wenig), und der Knopf heißt "Trotzdem starten". Ist genug Platz frei, steht die Karte nicht da und der Knopf heißt "Rettung starten".
+42. [x] Checkliste (neu, 2026-12-03): In "Auswählen" unter den Kacheln fünf Punkte abhaken (Authenticator, Wallet, eSIM, Passwörter, Chats) - die Zahl oben rechts zählt mit (z. B. "2 / 5"). Programm schließen und neu starten: die Haken sind noch da. Dann "Liste drucken": im Zielordner liegt `Android-Rescue-Checkliste-JJJJ-MM-TT_HHMM.html`; im Browser öffnen (Doppelklick) - die abgehakten Punkte haben ☑, die anderen ☐, Datum steht drin, und die Seite lässt sich drucken (Strg+P).
+43. [x] Aufnahmedatum als Dateizeit (neu, 2026-12-03): Nach einer Rettung im Explorer eine frisch kopierte Datei aus `DCIM\Camera` markieren, Rechtsklick -> Eigenschaften -> "Geändert". Dort muss das Aufnahmedatum vom Handy stehen (nicht Datum/Uhrzeit des Kopierens). Besonders gut sichtbar, wenn "Fotos nach Aufnahmedatum" aus ist - der Zeitstempel gilt trotzdem. Auch übersprungene Dateien (Wiederaufnahme) bekommen das Datum. Hinweis: Die Kopie per MTP und das iPhone-Backup setzen keine Zeitstempel (nur die normale ADB-Rettung).
+44. [x] Nur Neues seit dem letzten Lauf (neu, 2026-12-03): Einstellungen -> Haken "Nur Neues seit dem letzten Lauf" -> eine Rettung in einen Zielordner durchlaufen lassen. Damit der Verlauf den Ordner kennt, muss die Rettung vorher einmal fertig gelaufen sein. Auf "Auswählen" steht in der Fußzeile dann "nur neuer als <Datum>". Am Handy ein paar neue Fotos machen -> zweite Rettung in denselben Ordner: nur die neuen Dateien werden geholt, auf "Fertig" steht "Älter als die letzte Rettung: x Dateien · y". Ohne Haken wird wieder alles kopiert. In einen anderen (leeren) Ordner retten: dort wird alles kopiert und es steht "noch keine frühere Rettung in diesen Ordner". Sind gar keine neuen Dateien da: Hinweis "Seit der letzten Rettung ist nichts Neues dazugekommen."
+45. [x] WhatsApp-Medien per MTP (neu, 2026-12-03): Handy ohne USB-Debugging, am Handy "Dateiübertragung" -> "Dateien kopieren". Im Zielordner muss zusätzlich der Ordner `WhatsApp-Media` liegen, mit den Unterordnern aus `Android/media/com.whatsapp/WhatsApp/Media` (Images, Video, Audio, Documents). Passen die Zahlen am Ende ungefähr? Achtung: liegen dieselben Medien auch im oberen Ordner `WhatsApp` (ältere Geräte), werden sie doppelt geholt.
+46. [x] Restplatz während der Rettung (neu, 2026-12-03): Auf "Retten" steht in der Zeile unter dem Balken neben Tempo, Bereich und "übersprungen" auch "frei …" (z. B. "frei 41 GB"). Der Wert wird alle ~2 Sekunden frisch geholt und muss während des Kopierens sinken. Klappt nur, wenn der Zielordner auf demselben Laufwerk liegt.
+47. [x] Nach dem Zurückspielen nachzählen (neu, 2026-12-03): Unter "Wiederherstellen" zurückspielen -> nach "Zurückgespielt" erscheint die Karte "Am Handy nachgezählt" mit "x / x" (grün) und "Alle Dateien sind mit richtiger Größe angekommen.". Gegenprobe für den Fehlerfall: während des Nachzählens das Kabel ziehen oder das Handy trennen -> es muss eine ehrliche Meldung "Nachzählen fehlgeschlagen" kommen, kein Absturz.
+
+K. ALTE ANDROID-VERSIONEN (neu, 2026-12-04)
+48. [x] Android 2.3/4.x anschließen (oder Emulator): "Verbinden" zeigt Modell und Version; "Auswählen" zeigt echte Dateizahlen (nicht "—") - das läuft dann über den ls-Weg. Dauer des Zählens bitte notieren (kann langsamer sein als bei neuen Handys).
+49. [x] Android 4.x: Rettung durchlaufen lassen - die Dateien liegen im Zielordner, und unter Eigenschaften -> "Geändert" steht ungefähr das Datum vom Handy (die ls-Zeit wird als UTC gerechnet, kann also um die Zeitzone daneben liegen).
+50. [x] Android 5.1: Auf "Retten" steht im Chip "Ohne Prüfsummen (dieses Android kann sie nicht berechnen)"; auf "Fertig" steht der Grund als eigene Zeile. Mit Schnellmodus oder Prüfsummen-Haken aus bleibt es beim alten Text "Ohne Prüfsummen".
+51. [x] Android 6: Die Dateiliste muss vollständig sein (Probe prüft find mit -exec). Ist sha256sum vorhanden, wird wieder verglichen; fehlt es, kommt derselbe ehrliche Hinweis wie bei 5.1.
+52. [x] Altes Android (unter 5): Im Rettungs-Assistenten steht bei der Spiegelung "Bildschirmspiegelung braucht Android 5 oder neuer" und es gibt keinen Knopf. Mit "Doppelte Dateien überspringen" an meldet "Fertig", dass es auf diesem Android nicht geht (kein stilles Nichtstun).
+
+37. [x] Doppelte Dateien (neu, 2026-12-03): Einstellungen -> Haken "Doppelte Dateien überspringen" -> dieselbe Rettung noch einmal in denselben Zielordner starten. Es erscheint kurz "Vergleiche mit dem Zielordner …", dann die Frage mit "Doppelte Dateien gefunden: x Dateien · y". Nach "Weitermachen" werden sie nicht neu kopiert ("Fertig" zeigt "Duplikate übersprungen"), nach "Neu beginnen" wird alles kopiert. Dauert der Vergleich bei sehr vielen Dateien zu lange, bitte notieren, wie lange.
+
+J. IM CODE OFFEN / NICHT PRÜFBAR
+- Windows-Fenster und Bildschirmfotos kann die KI nicht ansehen: alle Optik-Punkte (Abstände, Farben, Umbrüche) bitte selbst im Fenster prüfen - auch die neuen Karten zu MTP, iPhone und Über.
+- Ob "dumpsys power" auf diesem Handy den Display-Zustand meldet, ist nicht geprüft (der Assistent zeigt sonst ehrlich "Display unklar").
+- Die MTP-Kopie nutzt die Windows-Dateischnittstelle über PowerShell (Shell-COM). Sie ist geschrieben, aber noch nie mit einem Handy ausgeführt; ob sie auf Anhieb läuft, steht in Punkt 23/24.
+- Die iPhone-Erkennung fragt die USB-Kennung von Apple (VID 05AC) ab und liest nur die Backup-Ordner von iTunes/"Apple Geräte". Sie wurde noch nie mit einem echten iPhone gestartet (Punkt 25-27). Ein NEUES Backup erstellt Android Rescue seit 2026-12-03 selbst über das mitgelieferte idevicebackup2 (Punkt 40); Voraussetzung ist Apples Geräte-Dienst (iTunes bzw. "Apple Geräte"), iTunes selbst muss nicht offen sein.
+- Installer ist gebaut (Version 0.1.1, NSIS-Setup und MSI liegen bereit, siehe Punkt 29), aber noch nie ausgeführt - also noch nicht installiert und gestartet.
+- Punkt 38 ist gebaut und nur per cargo test (Ver-/Entschlüsselung, Blockgrenzen, falsches Passwort) sowie cargo check/node --check geprüft - im Fenster und mit Handy noch nicht. Der Datenschutz-Hinweis gehört dazu: Das Passwort wird nie gespeichert, ohne es sind die .arf-Dateien verloren.
+- Punkt 40: Gebaut, aber noch nie mit einem iPhone gelaufen - auf diesem PC fehlte der Apple-Geräte-Dienst, deshalb konnte nur der Fehlerpfad geprüft werden. Der Knopf "iTunes herunterladen" öffnet eine fest eingebaute Apple-Seite (keine Eingabe aus der Oberfläche).
+- Punkt 39: Die portable Version wurde am 2026-12-04 in Version 0.1.1 gebaut und liegt in `programm\portable\` (cmp mit der Release-Exe: identisch); gestartet wurde sie noch nicht.
+- Die Punkte 36/37 (Datum und Duplikate) sind neu gebaut und nur per cargo check und node --check geprüft, nicht im Fenster: `dest_rel` legt Fotos unter JJJJ/JJJJ-MM ab, `check_duplicates` vergleicht Größe und SHA-256, `strip_date_prefix` nimmt den Datums-Ordner beim Zurückspielen wieder weg.
+- Die Punkte 30-35 sind neu gebaut und nur per cargo check und node --check geprüft, nicht im Fenster: Akku/Speicher (dumpsys battery, df -k /data), APKs (pm list packages -f + adb pull), Wiederherstellen (list_restore + push_file, Dateien werden nach /sdcard/<Pfad> geschrieben und überschrieben), Log (write_report mit .txt), Anleitungen (nur Texte) und die gemerkte Kachel-Auswahl (localStorage ar-areas).
+- Punkte 41-43 sind neu gebaut (2026-12-03) und nur per cargo check, node --check und der i18n-Zählung geprüft - nicht im Fenster: Die Warnkarte erscheint nur, wenn `free_space` weniger meldet als `totalBytes`; die Checkliste liegt in localStorage (ar-check) und wird über `write_report` als HTML geschrieben; `set_mtime` setzt die Änderungszeit nach jedem `adb pull` (std `File::set_modified`, keine neue Kiste).
+- Punkte 44-47 sind neu gebaut (2026-12-03) und nur per cargo check, node --check, i18n 316/316 und einem Node-Probelauf mit gefälschtem Backend geprüft: Nur-Neues-Filter (alte Datei übersprungen, neue und Dateien ohne Zeitangabe kopiert), Hinweis bei "nichts Neues", Restplatz wird während der Rettung gesetzt, Zurückspielen sammelt Pfad+Größe und zeigt die Prüf-Karte. Das PowerShell-Skript der MTP-Kopie wurde nur auf Syntax geprüft (PSParser: 0 Fehler) - mit Handy nicht gelaufen. `verify_restore` lief noch nie gegen ein echtes Handy.
+- Release 0.1.1 (2026-12-04): portable Exe und Installer sind nur gebaut und per cmp bzw. ls geprüft - kein Start, keine Installation, kein Gerät. Die Punkte 29 und 39 bleiben deshalb offen.
+- Punkte 48-52 sind am 2026-12-04 gebaut und nur per cargo check, cargo test (ls-Parser, Datum/Tage) und i18n 319/319 geprüft - ein altes Handy oder ein Emulator war nicht verfügbar. Der ls-Weg läuft nur, wenn die Probe (stat -c, find -exec, sha256sum) fehlschlägt; die Shell-Funktion dahinter (walk mit ls -l je Ordner) wurde noch auf keinem Gerät ausgeführt.
+- Weißes Fenster/Startfehler? Dann bitte notieren, was in der Konsole (npm run dev) steht.

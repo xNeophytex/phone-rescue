@@ -1,0 +1,9 @@
+# Freebuff-Marker gehoert nicht ins Repo
+/.freebuff/
+
+# Windows-Kram
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
